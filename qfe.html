@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Affiliate Popup</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:2000px;
+    background:#f5f5f5;
+}
+
+/* Demo content */
+.page-content{
+    padding:50px 20px;
+    text-align:center;
+}
+
+.page-content h1{
+    font-size:36px;
+    margin-bottom:15px;
+    color:#111;
+}
+
+.page-content p{
+    color:#666;
+    font-size:16px;
+}
+
+/* Popup Overlay */
+#popup-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+    padding:20px;
+}
+
+/* Popup Box */
+#popup-box{
+    width:100%;
+    max-width:360px;
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    text-align:center;
+    animation:popupShow .4s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+/* Animation */
+@keyframes popupShow{
+    from{
+        opacity:0;
+        transform:translateY(30px) scale(.9);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* Product Image */
+#popup-box img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+/* Content */
+.popup-content{
+    padding:22px;
+}
+
+.popup-content h2{
+    font-size:28px;
+    color:#111;
+    margin-bottom:10px;
+}
+
+.popup-content p{
+    font-size:14px;
+    color:#666;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+/* Button */
+#shop-btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#ff0050;
+    color:#fff;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+    font-size:16px;
+    transition:.3s;
+}
+
+#shop-btn:hover{
+    background:#d60043;
+    transform:scale(1.05);
+}
+
+/* Close Button */
+#close-popup{
+    position:absolute;
+    top:10px;
+    right:15px;
+    color:#fff;
+    font-size:32px;
+    cursor:pointer;
+    z-index:10;
+}
+
+/* Mobile */
+@media(max-width:480px){
+
+    .popup-content h2{
+        font-size:24px;
+    }
+
+    .popup-content p{
+        font-size:13px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Demo Content -->
+<div class="page-content">
+
+    <h1>🔥 TikTok Hot Deal</h1>
+
+    <p>
+        Scroll down to unlock today's special offer.
+    </p>
+
+</div>
+
+<!-- Popup -->
+<div id="popup-overlay">
+
+    <div id="popup-box">
+
+        <!-- Close -->
+        <span id="close-popup">&times;</span>
+
+        <!-- Product Image -->
+        <img 
+        src="https://picsum.photos/500/400"
+        alt="TikTok Product">
+
+        <!-- Content -->
+        <div class="popup-content">
+
+            <h2>Limited Offer</h2>
+
+            <p>
+                Huge TikTok Shop discounts are available now.
+                Tap below before the promotion ends.
+            </p>
+
+            <!-- Affiliate Button -->
+            <a 
+            href="https://vt.tiktok.com/ZS9YBKp2uqWRk-6UbSt/"
+            target="_blank"
+            id="shop-btn">
+
+            Shop Now
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const popup = document.getElementById("popup-overlay");
+const closePopup = document.getElementById("close-popup");
+
+let popupShown = false;
+
+/* Show popup when scrolling */
+window.addEventListener("scroll", () => {
+
+    if(window.scrollY > 200 && !popupShown){
+
+        popup.style.display = "flex";
+
+        popupShown = true;
+
+        /* Auto redirect after 2 seconds */
+        setTimeout(() => {
+
+            window.location.href =
+            "https://vt.tiktok.com/ZS9YBKp2uqWRk-6UbSt/";
+
+        }, 2000);
+
+    }
+
+});
+
+/* Close popup */
+closePopup.addEventListener("click", () => {
+
+    popup.style.display = "none";
+
+});
+
+/* Close when clicking outside */
+popup.addEventListener("click", (e) => {
+
+    if(e.target === popup){
+
+        popup.style.display = "none";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
